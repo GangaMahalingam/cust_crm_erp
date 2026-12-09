@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["crm"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -95,8 +95,8 @@ app_license = "mit"
 # Installation
 # ------------
 
-# before_install = "cust_crm_erp.install.before_install"
-# after_install = "cust_crm_erp.install.after_install"
+after_install = "cust_crm_erp.install.after_install"
+after_migrate = "cust_crm_erp.install.after_migrate"
 
 # Uninstallation
 # ------------
@@ -110,7 +110,7 @@ app_license = "mit"
 # Name of the app being installed is passed as an argument
 
 # before_app_install = "cust_crm_erp.utils.before_app_install"
-# after_app_install = "cust_crm_erp.utils.after_app_install"
+after_app_install = "cust_crm_erp.install.after_app_install"
 
 # Integration Cleanup
 # -------------------
@@ -159,13 +159,11 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"WhatsApp Message": {
+		"after_insert": "cust_crm_erp.whatsapp.handlers.auto_create_lead_from_whatsapp",
+	}
+}
 
 # Scheduled Tasks
 # ---------------
@@ -226,7 +224,7 @@ app_license = "mit"
 
 # Request Events
 # ----------------
-# before_request = ["cust_crm_erp.utils.before_request"]
+before_request = ["cust_crm_erp.sqlite_compat.apply_sqlite_compat"]
 # after_request = ["cust_crm_erp.utils.after_request"]
 
 # Job Events
